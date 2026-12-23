@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>MOD-06b · Налаштування модуля — «Опис і правила» (brief.md), ключі, скрипт увімкнено / лагодити агентом; MOD-07 уточненн</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FF9C73}a:hover{color:#FFB894}
+</style>
+</head>
+<body>
+<div style="width: 1280px; height: 600px; box-sizing: border-box; padding: 26px 30px; background: #141519; border-radius: 14px; font-family: Inter, -apple-system, sans-serif; color: #ECEDEF; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+<div><h1 style="margin: 0; font-size: 20px; font-weight: 700">Налаштування модуля — «Опис і правила», ключі, скрипт; уточнення перед зміною</h1><p style="margin: 4px 0 0; font-size: 13px; color: #A3A8B3">Доповнює MOD-06a і MOD-07 тим, що зроблено в коді 17.11.</p></div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 16px; align-items: stretch">
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #FF9C73; text-transform: uppercase">Опис і правила · brief.md</div>
+<div style="flex: 1; border-radius: 14px; background: #1B1C21; border: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; flex-direction: column; gap: 9px">
+<div style="display: flex; align-items: center"><b style="font-size: 13px; flex: 1">Опис і правила</b><a href="#" style="font-size: 12px; text-decoration: none">Згорнути</a></div>
+<div style="font-size: 12px; line-height: 17px; color: #A3A8B3">Мета, дані, правила й припущення модуля. Агент читає це перед кожною зміною і оновлює, якщо логіка змінилась.</div>
+<div style="font-size: 12px; line-height: 18px; padding: 10px; border-radius: 10px; background: #202127"><b>Мета</b><br>Щодня бачити курс USD і EUR.<br><b>Дані</b><br>НБУ, раз на день, data/rates.json<br><b>Правила</b><br>· зміна понад 1% — жовтим</div>
+<div style="display: flex; gap: 6px"><span style="width: 72px; height: 48px; border-radius: 8px; background: #3A3D46"></span></div>
+<div style="font-size: 12px; color: #FBBF24">Складено з коду, а не з розмови — перевір, чи правила такі</div>
+<div style="margin-top: auto; font-size: 11px; line-height: 15px; color: #90959D">Жовтий рядок — лише для модулів, створених до 17.11 (brief.md з позначкою «складено з коду»).</div>
+</div></div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #FF9C73; text-transform: uppercase">Власні поля · Ключі</div>
+<div style="flex: 1; border-radius: 14px; background: #1B1C21; border: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-size: 13px">Ключі</b>
+<div style="display: flex; flex-direction: column; gap: 5px"><span style="font-size: 13px">OpenWeather API key</span>
+<div style="display: flex; gap: 6px"><span style="flex: 1; height: 28px; border-radius: 8px; background: #2A2C33; border: 1px solid rgba(255,255,255,0.14); padding: 0 10px; display: flex; align-items: center; font-size: 12px; color: #90959D">вставити ключ</span><button type="button" style="height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #ECEDEF; font: inherit; font-size: 12px">Зберегти</button></div>
+<span style="font-size: 12px; color: #FBBF24">Без ключа дані не оновлюватимуться.</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px">Monobank token</span><div style="display: flex; gap: 10px; align-items: center; font-size: 12px"><span style="color: #4ADE80">✓ збережено в Keychain</span><a href="#" style="text-decoration: none">Змінити</a><a href="#" style="text-decoration: none">Прибрати</a></div></div>
+<div style="margin-top: auto; font-size: 11px; line-height: 15px; color: #90959D">Ключ зберігається в Keychain цього Mac і не потрапляє в базу, git, експорт модуля чи до агента.</div>
+</div></div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #FF9C73; text-transform: uppercase">Дані · скрипт</div>
+<div style="flex: 1; border-radius: 14px; background: #1B1C21; border: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-start; gap: 10px"><div style="flex: 1"><div style="font-size: 13px">Скрипт увімкнено</div><div style="font-size: 11px; line-height: 15px; color: #90959D">модуль імпортовано — скрипт не запускається, доки не ввімкнеш</div></div><span role="img" aria-label="вимкнено" style="width: 32px; height: 18px; border-radius: 9px; background: #3A3D46; position: relative; flex-shrink: 0"><span style="position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 7px; background: #ECEDEF"></span></span></div>
+<div style="display: flex; align-items: flex-start; gap: 10px"><div style="flex: 1"><div style="font-size: 13px">Лагодити агентом</div><div style="font-size: 11px; line-height: 15px; color: #90959D">скрипт упав і повтори не допомогли — агент раз на добу пропонує виправлення («було → стане»), у денний ліміт</div></div><span role="img" aria-label="увімкнено" style="width: 32px; height: 18px; border-radius: 9px; background: #FF7A45; position: relative; flex-shrink: 0"><span style="position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 7px; background: #1A0E08"></span></span></div>
+<div style="font-size: 12px; line-height: 17px; padding: 9px 12px; border-radius: 12px; background: #202127; border: 1px solid rgba(255,255,255,0.08)">Скрипт вимкнено: модуль не з твоєї бази. Він ходитиме лише на api.openweathermap.org — увімкни, якщо довіряєш.</div>
+<div style="margin-top: auto; font-size: 11px; line-height: 15px; color: #90959D">«Скрипт увімкнено» — лише в імпортованого модуля зі скриптом. «Лагодити агентом» — у кожного модуля зі скриптом.</div>
+</div></div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #FF9C73; text-transform: uppercase">MOD-07 · Уточнення перед зміною</div>
+<div style="flex: 1; border-radius: 14px; background: #1B1C21; border: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="align-self: flex-end; padding: 8px 12px; border-radius: 12px; background: #2A2C33; font-size: 13px">Додай PLN</div>
+<div style="font-size: 13px; line-height: 19px">В описі сказано «лише USD і EUR». Як бути?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" style="height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #ECEDEF; font: inherit; font-size: 12px">Додати PLN і оновити опис</button><button type="button" style="height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #ECEDEF; font: inherit; font-size: 12px">Замінити EUR на PLN</button></div>
+<div style="margin-top: auto; font-size: 11px; line-height: 15px; color: #90959D">Зміна спершу читає brief.md і питає лише при суперечності — одна пачка. Вибір чипа — нове прохання одним рядком у той самий тред.</div>
+</div></div>
+
+</div></div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>MOD-09b · Синк скриптом — хто оновлює, журнал з логом, «Полагодити з агентом» / «Додай ключ», перевірка й імпорт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FF9C73}a:hover{color:#FFB894}
+</style>
+</head>
+<body>
+<div style="width: 1280px; height: 600px; box-sizing: border-box; padding: 26px 30px; background: #141519; border-radius: 14px; font-family: Inter, -apple-system, sans-serif; color: #ECEDEF; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+<div><h1 style="margin: 0; font-size: 20px; font-weight: 700">Синк скриптом — хто оновлює, журнал, збій, перевірка й імпорт</h1><p style="margin: 4px 0 0; font-size: 13px; color: #A3A8B3">Доповнює MOD-09/09a, MOD-02a і MOD-11a (module-scripts.md, 17.11). Скрипт модуля забирає дані сам — без агента і поза денним лімітом.</p></div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 16px; align-items: stretch">
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #FF9C73; text-transform: uppercase">Хто оновлює</div>
+<div style="flex: 1; border-radius: 14px; background: #1B1C21; border: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: inline-flex; align-self: flex-start; gap: 2px; padding: 3px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08)"><span style="height: 24px; padding: 0 10px; border-radius: 7px; display: flex; align-items: center; font-size: 12px; color: #A3A8B3; opacity: .45">агент</span><span style="height: 24px; padding: 0 10px; border-radius: 7px; display: flex; align-items: center; font-size: 12px; background: #2A2C33; box-shadow: inset 0 0 0 2px #FF7A45; font-weight: 600">скрипт</span></span>
+<div style="font-size: 11px; color: #90959D">скрипт — без агента, не в денний ліміт</div>
+<div style="font-size: 12px; line-height: 17px">Скрипт модуля ходить у джерело сам (bank.gov.ua) — за секунди, без агента. Агент опрацьовує забране раз на день — лише якщо є нове.</div>
+<div style="font-size: 12px; line-height: 17px; color: #A3A8B3">Друге речення — лише в змішаному режимі (sync.then). Агентний модуль: «Оновлює агент. Якщо в джерела є API, його можна перевести на скрипт — попроси в «Змінити словами…».»</div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 6px; font-size: 12px; color: #A3A8B3"><span style="width: 6px; height: 6px; border-radius: 3px; background: #4ADE80"></span>скрипт + агент · 09:00</div>
+</div></div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #FF9C73; text-transform: uppercase">Журнал</div>
+<div style="flex: 1; border-radius: 14px; background: #1B1C21; border: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 10px; align-items: center; font-size: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08)"><span style="font-family: 'JetBrains Mono', monospace; color: #90959D">09:00</span><span style="flex: 1">скрипт · оновлено 1 файл · 0,8 с</span><a href="#" style="text-decoration: none">лог</a></div>
+<div style="padding: 8px 10px; border-radius: 8px; background: #202127; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 16px; color: #D3D6DC">USD 41.32 · EUR 47.90<br>записав data/rates.json</div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08)"><span style="font-family: 'JetBrains Mono', monospace; color: #90959D">09:01</span><span style="flex: 1">✦ агент опрацював · оновив notes.md</span></div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08)"><span style="font-family: 'JetBrains Mono', monospace; color: #90959D">16.11 09:00</span><span style="flex: 1; color: #F87171">скрипт · HTTP 503 від bank.gov.ua</span><a href="#" style="text-decoration: none">лог</a></div>
+<div style="margin-top: auto; font-size: 11px; line-height: 15px; color: #90959D">«лог» розгортає рядки lebase.log під записом; ключі в ньому замасковано. Нічого не вивів — «скрипт нічого не вивів». ✦ — хід агента.</div>
+</div></div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #FF9C73; text-transform: uppercase">Не вдалося оновити</div>
+<div style="flex: 1; border-radius: 14px; background: #1B1C21; border: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="padding: 9px 12px; border-radius: 12px; background: rgba(248,113,113,0.10); border: 1px solid rgba(248,113,113,0.35); display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; line-height: 18px"><b>Не вдалося оновити:</b> скрипт: TypeError: rates is undefined</span><div style="display: flex; gap: 6px"><button type="button" style="height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #ECEDEF; font: inherit; font-size: 12px">Полагодити з агентом</button></div></div>
+<div style="padding: 9px 12px; border-radius: 12px; background: rgba(251,191,36,0.10); border: 1px solid rgba(251,191,36,0.35); display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; line-height: 18px"><b>Не вдалося оновити:</b> немає ключа «OpenWeather API key»</span><div><button type="button" style="height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid #FF7A45; background: #FF7A45; color: #1A0E08; font: inherit; font-size: 12px; font-weight: 600">Додай ключ</button></div></div>
+<div style="margin-top: auto; font-size: 11px; line-height: 15px; color: #90959D">«Полагодити з агентом» — зміна модуля з помилкою і логом у проханні, «було → стане». Після вичерпаних повторів аппка раз на добу ставить ту саму зміну сама («Лагодити агентом»). «Додай ключ» — у налаштування модуля.</div>
+</div></div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #FF9C73; text-transform: uppercase">Перевірка · імпорт</div>
+<div style="flex: 1; border-radius: 14px; background: #1B1C21; border: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: .06em; color: #A3A8B3">MOD-02a · ✓-СПИСОК</div>
+<div style="display: flex; gap: 8px; font-size: 12px"><span style="color: #4ADE80">✓</span><span>скрипт оновив дані: 1 файл</span></div>
+<div style="display: flex; gap: 8px; font-size: 12px"><span style="color: #4ADE80">✓</span><span>скрипт чекає ключа — додай його в налаштуваннях модуля</span></div>
+<div style="display: flex; gap: 8px; font-size: 12px"><span style="color: #F87171">×</span><span>скрипт синку впав: HTTP 401</span></div>
+<div style="font-size: 11px; font-weight: 600; letter-spacing: .06em; color: #A3A8B3; margin-top: 8px">MOD-11a · ПЕРЕВІРКА ІМПОРТУ</div>
+<div style="display: flex; gap: 8px; font-size: 12px; line-height: 17px; color: #FBBF24"><span>!</span><span>скрипт ходить у мережу: api.openweathermap.org</span></div>
+<div style="display: flex; gap: 8px; font-size: 12px; line-height: 17px; color: #FBBF24"><span>!</span><span>скрипт вимкнено до твого «Увімкнути» в налаштуваннях модуля</span></div>
+<div style="display: flex; gap: 8px; font-size: 12px; line-height: 17px; color: #FBBF24"><span>!</span><span>скрипту потрібні ключі (OpenWeather API key) — введеш свої після встановлення</span></div>
+</div></div>
+
+</div></div>
+</body>
+</html>

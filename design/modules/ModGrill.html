@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>MOD-01d · Створення — розпитування пачками, «Досить питань», референс, припущення і ключ у плані</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FF9C73}a:hover{color:#FFB894}
+</style>
+</head>
+<body>
+<div style="width: 1280px; height: 720px; box-sizing: border-box; padding: 26px 30px; background: #141519; border-radius: 14px; font-family: Inter, -apple-system, sans-serif; color: #ECEDEF; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+<div><h1 style="margin: 0; font-size: 20px; font-weight: 700">Створення модуля — розпитування, референс, припущення і ключ</h1><p style="margin: 4px 0 0; font-size: 13px; color: #A3A8B3">Доповнює MOD-01 і MOD-01c тим, що зроблено в коді 17.11 (ModuleGrill). Агент питає пачками по темах «Мета · Дані · Логіка · Вигляд і дії», порада — першим варіантом.</p></div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 16px; align-items: stretch">
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #FF9C73; text-transform: uppercase">1 · Пачка питань</div>
+<div style="flex: 1; border-radius: 14px; background: #1B1C21; border: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 14px; line-height: 20px">Зрозумів: курс валют щодня. Кілька питань про дані.</div>
+<div style="font-size: 11px; font-weight: 600; letter-spacing: .06em; color: #A3A8B3">ДАНІ · ЛИШИЛОСЬ ЩЕ 2 ТЕМИ</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><b style="font-size: 14px; font-weight: 500">Звідки брати курс?</b>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" style="height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid #FF7A45; background: #FF7A45; color: #1A0E08; font: inherit; font-size: 12px; font-weight: 600">НБУ — відкритий API</button><button type="button" style="height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #ECEDEF; font: inherit; font-size: 12px">Monobank</button><button type="button" style="height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #ECEDEF; font: inherit; font-size: 12px">з мітів і чатів</button></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><b style="font-size: 14px; font-weight: 500">Які валюти?</b>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" style="height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #ECEDEF; font: inherit; font-size: 12px">USD і EUR</button><button type="button" style="height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #ECEDEF; font: inherit; font-size: 12px">USD, EUR, PLN</button></div></div>
+<div style="font-size: 11px; color: #90959D">перший варіант — порада агента · своє можна написати в полі</div>
+<div><button type="button" style="height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #ECEDEF; font: inherit; font-size: 12px; font-weight: 500">Досить питань — покажи план</button></div>
+<div style="margin-top: auto; font-size: 12px; line-height: 17px; color: #A3A8B3">Вибір на всі питання пачки — відповідь іде сама. Частково — «відповідь піде, коли вибереш на всі 2 — або напиши своє в полі». «Досить питань» — лише поки плану немає; решту агент вирішує сам.</div>
+</div></div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #FF9C73; text-transform: uppercase">2 · Референс</div>
+<div style="flex: 1; border-radius: 14px; background: #1B1C21; border: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="align-self: flex-end; max-width: 300px; padding: 10px 12px; border-radius: 12px; background: #2A2C33; display: flex; flex-direction: column; gap: 8px; align-items: flex-end"><span style="font-size: 13px">Хочу щось таке, як тут</span><span style="width: 120px; height: 80px; border-radius: 8px; background: #3A3D46; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #A3A8B3">знімок</span></div>
+<div style="padding: 12px; border-radius: 12px; background: #202127; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 7px">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: .06em; color: #A3A8B3">РЕФЕРЕНС · ЩО АГЕНТ ПОБАЧИВ</div>
+<div style="display: flex; gap: 10px; font-size: 12px; line-height: 17px"><b style="width: 64px; flex-shrink: 0; color: #A3A8B3; font-weight: 500">Бачу</b><span>список звичок з галочками по днях тижня, серія днів праворуч</span></div>
+<div style="display: flex; gap: 10px; font-size: 12px; line-height: 17px"><b style="width: 64px; flex-shrink: 0; color: #A3A8B3; font-weight: 500">Беру</b><span>сітку «звичка × день», лічильник серії</span></div>
+<div style="display: flex; gap: 10px; font-size: 12px; line-height: 17px"><b style="width: 64px; flex-shrink: 0; color: #A3A8B3; font-weight: 500">Не беру</b><span>фіолетовий градієнт, емодзі</span></div>
+<div style="font-size: 11px; line-height: 15px; color: #90959D">З референса береться структура й логіка. Кольори, шрифти й оформлення — від Lebase.</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: auto">
+<div style="display: flex; gap: 6px"><span style="width: 72px; height: 48px; border-radius: 8px; background: #3A3D46"></span><span style="width: 72px; height: 48px; border-radius: 8px; background: #3A3D46; box-shadow: inset 0 0 0 1.5px #F87171"></span></div>
+<div style="font-size: 12px; color: #F87171">З приватної зони референс не беру — агент його не побачить</div>
+<div style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 10px; background: #2A2C33; border: 1px solid rgba(255,255,255,0.14)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A3A8B3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Додати референс"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7L14 5.5a3.3 3.3 0 014.7 4.7L10.2 18.7a1.7 1.7 0 01-2.4-2.4L15.5 8.6"></path></svg><span style="font-size: 13px; color: #90959D">Що ще має вміти модуль?</span></div>
+<div style="font-size: 12px; line-height: 17px; color: #A3A8B3">Скріпка ліворуч у полі; мініатюри 72 × 48 над полем (MAIN-41a); у бульбашці — 120 px. Файли — у чернетці поза git, після «Створити» — у refs/ модуля.</div>
+</div>
+</div></div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #FF9C73; text-transform: uppercase">3 · План: припущення і ключ</div>
+<div style="flex: 1; border-radius: 14px; background: #1B1C21; border: 1px solid rgba(255,255,255,0.08); padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 10px"><span style="width: 110px; flex-shrink: 0; font-size: 13px; color: #A3A8B3">Припущення</span><div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #FBBF24">агент вирішив сам — перевір</span><span style="font-size: 12px; line-height: 17px">· оновлення раз на день о 9:00</span><span style="font-size: 12px; line-height: 17px">· історія — 30 днів</span></div></div>
+<div style="display: flex; gap: 10px"><span style="width: 110px; flex-shrink: 0; font-size: 13px; color: #A3A8B3; padding-top: 5px">Ключі</span><div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<b style="font-size: 13px; font-weight: 500">OpenWeather API key</b>
+<div style="display: flex; gap: 6px"><span style="flex: 1; height: 28px; border-radius: 8px; background: #2A2C33; border: 1px solid rgba(255,255,255,0.14); padding: 0 10px; display: flex; align-items: center; font-size: 12px; color: #90959D">вставити ключ</span><button type="button" style="height: 28px; padding: 0 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #ECEDEF; font: inherit; font-size: 12px">Зберегти</button></div>
+<span style="font-size: 11px; color: #90959D">openweathermap.org → API keys</span>
+<div style="display: flex; gap: 8px; align-items: center; font-size: 12px"><b style="font-weight: 500">Monobank token</b><span style="color: #4ADE80">збережено в Keychain</span><a href="#" style="text-decoration: none">Змінити</a><a href="#" style="text-decoration: none">Прибрати</a></div>
+<span style="font-size: 11px; line-height: 15px; color: #90959D">Ключ зберігається в Keychain цього Mac. Агент його не бачить — скрипт бере його сам під час запуску.</span>
+</div></div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: rgba(251,191,36,0.10); border: 1px solid rgba(251,191,36,0.35); font-size: 12px; line-height: 17px"><span style="color: #FBBF24; font-size: 11px">!</span><span style="flex: 1">Потрібен ключ: OpenWeather — поле для нього в плані нижче</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 15px; background: #2A2C33; color: #90959D; font-size: 12px; font-weight: 600">Створити модуль</span><a href="#" style="font-size: 12px; text-decoration: none">або без ключа</a></div>
+<div style="font-size: 11px; line-height: 15px; color: #90959D">Спершу додай ключ вище — тоді агент перевірить модуль на справжніх даних. Або створи без ключа і додай його потім у налаштуваннях модуля.</div>
+<div style="margin-top: auto; font-size: 12px; line-height: 17px; color: #A3A8B3">Модуль зі скриптом на відкритому API — без зразка даних: картка даних каже «Зразка немає: у розмові агент не ходить у мережу. Справжні дані перевірить перший запуск скрипта…», «Створити» доступне.</div>
+</div></div>
+
+</div></div>
+</body>
+</html>

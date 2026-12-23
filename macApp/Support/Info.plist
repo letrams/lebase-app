@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>uk</string>
+	<key>CFBundleDisplayName</key>
+	<string>Lebase</string>
+	<key>CFBundleExecutable</key>
+	<string>Lebase</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>dev.letrams.lebase</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Lebase</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.4.0</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>dev.letrams.lebase.url</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>lebase</string>
+				<string>zvod</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>5</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Lebase показує твої зустрічі на «Сьогодні» і в «Мітах». Події лише читаємо — нічого не створюємо і нікуди не відправляємо.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Lebase показує твої зустрічі на «Сьогодні» і в «Мітах». Події лише читаємо — нічого не створюємо і нікуди не відправляємо.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>LebaseGitHubClientID</key>
+	<string>Ov23liC698PEM1doFTyY</string>
+	<key>SUFeedURL</key>
+	<string>https://letrams.github.io/lebase-app/releases/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>DmRHcWd7IBYhFWatlYjJG7UIAZ5kfnSb3eAdoq/hAbk=</string>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+</dict>
+</plist>

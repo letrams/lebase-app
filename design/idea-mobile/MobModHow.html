@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>IDEA-MOB-15 · Як модуль потрапляє на телефон: manifest «mobile», міст, синк</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FF9C73}a:hover{color:#FFB894}
+</style>
+</head>
+<body>
+<div style="width: 760px; height: 920px; box-sizing: border-box; padding: 34px 36px; background: #141519; font-family: Inter, -apple-system, sans-serif; color: #ECEDEF; border-radius: 14px; display: flex; flex-direction: column; gap: 20px"><div><h1 style="margin: 0; font-size: 22px; font-weight: 700">Як кастомний модуль потрапляє на телефон</h1><p style="margin: 4px 0 0; font-size: 13px; line-height: 19px; color: #A3A8B3">Той самий модуль з бази, що й на Mac. Нічого не встановлюється окремо — телефон бачить .lebase/modules/ через git або iCloud.</p></div><pre style="margin: 0; padding: 16px 18px; border-radius: 14px; background: #202127; border: 1px solid rgba(255,255,255,0.08); font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 19px; color: #C9CCD3; white-space: pre">.lebase/modules/english/manifest.json
+
+{
+  "id": "english",
+  "name": "Англійська",
+  "version": 3,
+  "panel": "panel/index.html",
+  "todayBlock": "block/index.html",
+  "data": ["english/"],
+  "sync": { "every": "1d", "by": "agent", "mac": true },
+  <span style="color: #FF9C73">"mobile": {
+    "panel": true,
+    "todayBlock": true,
+    "minWidth": 360,
+    "gestures": ["swipe"],
+    "offline": true
+  }</span>
+}</pre><div style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; gap: 12px"><span style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: rgba(255,122,69,0.14); color: #FF9C73; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">1</span><span style="font-size: 13px; line-height: 19px"><b>Агент створює модуль на Mac</b><br><span style="color: #A3A8B3">одразу з вузькою версткою; у прев’ю перемикач «Mac / телефон»</span></span></div><div style="display: flex; gap: 12px"><span style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: rgba(255,122,69,0.14); color: #FF9C73; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">2</span><span style="font-size: 13px; line-height: 19px"><b>Модуль їде в базу</b><br><span style="color: #A3A8B3">коміт і пуш — як будь-яка зміна; на телефоні з’являється в «Ще → Модулі»</span></span></div><div style="display: flex; gap: 12px"><span style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: rgba(255,122,69,0.14); color: #FF9C73; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">3</span><span style="font-size: 13px; line-height: 19px"><b>На телефоні — ті самі HTML/JS</b><br><span style="color: #A3A8B3">WKWebView, міст lebase.* з тими самими правами: читати і писати лише свої data-папки; мережі немає</span></span></div><div style="display: flex; gap: 12px"><span style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: rgba(255,122,69,0.14); color: #FF9C73; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">4</span><span style="font-size: 13px; line-height: 19px"><b>Дані пишуться у файли</b><br><span style="color: #A3A8B3">відповідь у картках → english/progress.md → коміт з телефона; Mac підхопить при автосинку</span></span></div><div style="display: flex; gap: 12px"><span style="width: 24px; height: 24px; flex-shrink: 0; border-radius: 12px; background: rgba(255,122,69,0.14); color: #FF9C73; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">5</span><span style="font-size: 13px; line-height: 19px"><b>Синк даних — лише Mac</b><br><span style="color: #A3A8B3">«оновити» на телефоні ставить задачу в чергу; показуємо, коли Mac оновлював востаннє</span></span></div></div><div style="margin-top: auto; padding: 12px 14px; border-radius: 12px; background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.3); font-size: 12px; line-height: 18px; color: #D3D6DC"><b style="color: #FBBF24">App Store:</b> HTML/JS-модулі, що приходять після встановлення, — сіра зона правил 2.5.2 і 4.7. Для себе і TestFlight — ок; перед публічним релізом перевірити.</div></div>
+</body>
+</html>

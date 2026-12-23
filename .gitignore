@@ -1,0 +1,15 @@
+.build/
+.swiftpm/
+*.xcodeproj
+.idea/
+.vscode/
+.DS_Store
+DerivedData/
+
+# Адреса й ключ бекенду для збірки (make-app.sh → Info.plist): LEBASE_BACKEND_URL=…, LEBASE_INGEST_KEY=…
+macApp/Support/backend.local
+# Відбиток сертифіката для make release: SIGN_ID = …
+macApp/Support/signing.local
+__pycache__/
+# Свій домен і database_id бекенду — не в git (шаблон — backend/wrangler.toml)
+backend/wrangler.local.toml

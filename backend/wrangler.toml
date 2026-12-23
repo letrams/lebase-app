@@ -1,0 +1,29 @@
+name = "lebase-backend"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# Шаблон. Свої значення (домен, database_id) — у wrangler.local.toml поруч (не в git): скопіюй цей файл і заповни;
+# `npm run deploy` бере його, якщо він є. Аппка — Support/backend.local → Info.plist.
+# Свій домен замість адреси workers.dev (у ній імʼя акаунта):
+# routes = [{ pattern = "feedback.example.com", custom_domain = true }]
+# workers_dev = false
+preview_urls = false
+
+# Логи запитів у дашборді Cloudflare (Workers → lebase-backend → Logs).
+[observability]
+enabled = true
+
+# D1: створити — `npx wrangler d1 create lebase`, вписати сюди database_id з виводу.
+[[d1_databases]]
+binding = "DB"
+database_name = "lebase"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# R2 для скріншотів відгуків: створити — `npx wrangler r2 bucket create lebase-shots`.
+[[r2_buckets]]
+binding = "SHOTS"
+bucket_name = "lebase-shots"
+
+# Секрети — лише `npx wrangler secret put INGEST_KEY` і `npx wrangler secret put ADMIN_TOKEN`,
+# для `wrangler dev` — файл .dev.vars (gitignored). Сюди їх не писати.

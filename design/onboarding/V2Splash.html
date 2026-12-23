@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>ONB-00 · Стартовий екран — анімація знака (по колу)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+
+.lb-stem{stroke-dasharray:21;stroke-dashoffset:21;animation:lbdraw 4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes lbdraw{0%{stroke-dashoffset:21}22%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+.lb-dot{transform-box:fill-box;transform-origin:center;animation:lbdot 4s infinite}
+@keyframes lbdot{0%,20%{transform:translateY(-14px) scale(0);opacity:0}27%{transform:translateY(0) scale(1.25);opacity:1}31%{transform:translateY(0) scale(0.9)}35%,100%{transform:translateY(0) scale(1);opacity:1}}
+.lb-glow{transform-box:fill-box;transform-origin:center;animation:lbglow 4s infinite}
+@keyframes lbglow{0%,30%{transform:scale(0.6);opacity:0}38%{transform:scale(1);opacity:0.55}60%,100%{transform:scale(2.2);opacity:0}}
+.lb-word{animation:lbword 4s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes lbword{0%,30%{opacity:0;transform:translateX(-14px)}45%,100%{opacity:1;transform:translateX(0)}}
+.lb-status{animation:lbstat 4s infinite}
+@keyframes lbstat{0%,45%{opacity:0}55%,100%{opacity:1}}
+.lb-pulse{animation:lbpulse 1.6s ease-in-out infinite}
+@keyframes lbpulse{0%,100%{opacity:0.35;transform:scale(0.8)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.lb-stem,.lb-dot,.lb-glow,.lb-word,.lb-status,.lb-pulse{animation:none;stroke-dashoffset:0;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div style="width: 1100px; height: 720px; box-sizing: border-box; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 90% at 30% 10%, #3B4255 0%, #22252F 45%, #15171C 100%); display: flex; align-items: center; justify-content: center; font-family: Inter, -apple-system, sans-serif; color: #ECEDEF"><div style="position: relative; width: 760px; height: 480px; border-radius: 16px; overflow: hidden; background: radial-gradient(80% 70% at 50% 38%, #24262E 0%, #16171C 55%, #101115 100%); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 30px 80px rgba(0,0,0,0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0"><div style="position: absolute; top: 14px; left: 16px"></div><div style="display: flex; align-items: center; gap: 26px"><svg width="150" height="150" viewBox="0 0 24 24" aria-hidden="true" style="overflow: visible"><path class="lb-stem" d="M7.2 4.2V17.5H14.6" fill="none" stroke="#ECEDEF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path><circle class="lb-glow" cx="19.6" cy="17.5" r="2.3" fill="#FF7A45"></circle><circle class="lb-dot" cx="19.6" cy="17.5" r="2.3" fill="#FF7A45"></circle></svg><span class="lb-word" style="display: inline-block"><span style="font-family: Inter, -apple-system, sans-serif; font-weight: 700; font-size: 84px; letter-spacing: -0.035em; color: #ECEDEF; line-height: 1">Lebase</span></span></div><div class="lb-status" style="position: absolute; bottom: 56px; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; color: #A3A8B3"><span class="lb-pulse" style="width: 7px; height: 7px; border-radius: 4px; background: #FF7A45; display: inline-block"></span>Налаштуємо все за ~5 хвилин</div><div style="position: absolute; bottom: 18px; right: 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #90959D">0.9.7</div></div></div>
+</body>
+</html>
