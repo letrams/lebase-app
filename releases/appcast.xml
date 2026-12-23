@@ -2,5 +2,14 @@
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
     <title>Lebase</title>
+    <item>
+      <title>Lebase 0.10.2</title>
+      <pubDate>Wed, 23 Dec 2026 11:57:41 +0000</pubDate>
+      <sparkle:version>601</sparkle:version>
+      <sparkle:shortVersionString>0.10.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[Остання версія: розробку завершено, код відкрито на GitHub.]]></description>
+      <enclosure url="https://github.com/letrams/lebase-app/releases/download/v0.10.2/Lebase-0.10.2-601.zip" sparkle:edSignature="f5vvQZsTNCTz46yAhJHIADqJiMFqWngbQ7TuTST6/28pO4d8IkaSWvRfbCsPvzwvyWUJsBz2bSZz7eJhEGe/Bw==" length="17761409" type="application/octet-stream"/>
+    </item>
   </channel>
 </rss>
