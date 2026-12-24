@@ -88,7 +88,7 @@ enum FeedbackWindow {
     /// «Інше вікно…»: видимі вікна аппки, крім самого аркуша.
     static func otherWindows() -> [NSWindow] { NSApp.windows.filter(isCandidate) }
 
-    /// FB-01b: вікна інших аппок на екрані («Safari — PR #287»), згори вниз; відбір — `ScreenWindow.list` у ядрі.
+    /// FB-01b: вікна інших аппок на екрані («Safari — PR #128»), згори вниз; відбір — `ScreenWindow.list` у ядрі.
     /// Без дозволу «Запис екрана» назв чужих вікон macOS не віддає — лише назва аппки.
     static func screenWindows() -> [ScreenWindow] {
         let info = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []

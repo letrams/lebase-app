@@ -50,7 +50,7 @@ import Testing
     // MARK: - queue.json
 
     @Test func queueFileRoundTripWithOrigins() throws {
-        let t = AgentJobKind.task(text: "Ревʼю PR web-backend #287", project: "work")
+        let t = AgentJobKind.task(text: "Ревʼю PR web-backend #128", project: "work")
         let th = AgentJobKind.thread(threadId: "2026-11-09-x", title: "acme-infra", text: "?", prompt: "p", sessionId: nil)
         let f = AgentQueueFile(running: [th], queue: [t, .zvodka, .inbox], savedAt: Date(timeIntervalSince1970: 1_800_000_000),
                                origins: [AgentQueueEntry(t, .tails), AgentQueueEntry(.zvodka, .schedule("18:00")),

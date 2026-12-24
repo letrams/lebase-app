@@ -15,7 +15,7 @@ import Testing
 
     @Test func filtersAndLabels() {
         let list = ScreenWindow.list([
-            w(1, "Safari", "PR #287"),
+            w(1, "Safari", "PR #128"),
             w(2, "Lebase", "Хвости", pid: 99),          // своє — знімається без дозволу, окремо
             w(3, "Window Server", "Menubar"),
             w(4, "Slack", "#web-dev", layer: 25),       // не звичайне вікно
@@ -25,7 +25,7 @@ import Testing
             w(8, "Telegram"),                           // без дозволу назви немає
         ], ownPID: 99)
         #expect(list.map(\.id) == [1, 7, 8])
-        #expect(list.map(\.label) == ["Safari — PR #287", "Slack — #web-dev", "Telegram"])
+        #expect(list.map(\.label) == ["Safari — PR #128", "Slack — #web-dev", "Telegram"])
     }
 
     @Test func limit() {

@@ -743,9 +743,9 @@ import Testing
     }
 
     @Test func sphereFromWordsRoutes() {
-        let text = ##"{"spheres": [{"title": "Університет", "kind": "study", "about": "КПІ"}], "sources": ["gmail"], "routes": {"slack": ["#kpi-dev", " "], "чужий": ["x"]}}"##
+        let text = ##"{"spheres": [{"title": "Університет", "kind": "study", "about": "політех"}], "sources": ["gmail"], "routes": {"slack": ["#study", " "], "чужий": ["x"]}}"##
         let s = SphereFromWords.parse(text, known: ["gmail", "slack"])
-        #expect(s?.routes == ["slack": ["#kpi-dev"]])
+        #expect(s?.routes == ["slack": ["#study"]])
         #expect(s?.sources == ["gmail", "slack"])
     }
 
@@ -753,10 +753,10 @@ import Testing
         var d = OnboardingDraft()
         d.sources = [.init(name: "slack", role: "чати")]
         let code = d.addSphere(title: "Університет", kind: "study", color: "#fff", about: nil, sources: ["slack"], focus: false,
-                               routes: ["slack": ["#kpi-dev"]])
-        #expect(d.sources[0].routes?.first?.match == "#kpi-dev")
+                               routes: ["slack": ["#study"]])
+        #expect(d.sources[0].routes?.first?.match == "#study")
         #expect(d.sources[0].routes?.first?.sphere == code)
-        d.sources[0].addRoutes(["#KPI-dev"], sphere: "x")
+        d.sources[0].addRoutes(["#Study"], sphere: "x")
         #expect(d.sources[0].routes?.count == 1)
     }
 }

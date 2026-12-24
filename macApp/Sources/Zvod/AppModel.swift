@@ -133,8 +133,6 @@ final class AppModel: ObservableObject {
     @Published private(set) var meetings: [MeetingSummary] = []
     /// Усі міти для вкладки «Міти».
     @Published private(set) var allMeetings: [MeetingFile] = []
-    /// Коли дані артефакту зібрано і коли востаннє опубліковано (.lebase/artifact-published.json).
-    @Published private(set) var artifactStale: Date?
     @Published private(set) var inbox: [InboxItem] = []
     @Published private(set) var calendar: CalendarFile?
     /// `.lebase/priority.json` — порада агента, в якому порядку робити хвости.
@@ -2647,7 +2645,6 @@ final class AppModel: ObservableObject {
         if focus != s.focus { focus = s.focus }
         if meetings != s.meetings { meetings = s.meetings }
         if allMeetings != s.allMeetings { allMeetings = s.allMeetings }
-        artifactStale = Self.artifactStaleSince(lebase.root)
         if inbox != s.inbox { inbox = s.inbox }
         calendarFromFile = s.calendarFile
         refreshMacCalendar()
@@ -2794,20 +2791,6 @@ final class AppModel: ObservableObject {
     func timeMachineLater() {
         defaults.set(Date().addingTimeInterval(30 * 86400), forKey: "timeMachineLaterUntil")
         objectWillChange.send()
-    }
-
-    /// Дані артефакту зібрано пізніше, ніж його востаннє опублікували: `claude -p` не має конектора артефактів,
-    /// тож публікує інтерактивна сесія і пише `.lebase/artifact-published.json` (`{"at": ISO, "version": "…"}`).
-    static func artifactStaleSince(_ root: URL) -> Date? {
-        let data = root.appendingPathComponent("me/lebase-overview-data.json")
-        guard let built = (try? FileManager.default.attributesOfItem(atPath: data.path))?[.modificationDate] as? Date else { return nil }
-        let marker = root.appendingPathComponent(".lebase/artifact-published.json")
-        let published = (try? Data(contentsOf: marker))
-            .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
-            .flatMap { $0["at"] as? String }
-            .flatMap { DateFormats.iso8601.date(from: $0) }
-        guard let published else { return built }
-        return built > published.addingTimeInterval(60) ? built : nil
     }
 
     // MARK: - Агент

@@ -14,7 +14,7 @@ struct MobileSettings: View {
                     ForEach(["Зараз · 4", "Агент питає", "Пн 9.11 · 5 подій", "Inbox · 2"], id: \.self) { tile($0) }
                 }
                 phone("Хвости") {
-                    ForEach(["Рахунок Acme", "PR #287", "brief.md", "DNS demo"], id: \.self) { t in
+                    ForEach(["Рахунок Acme", "PR #128", "brief.md", "DNS demo"], id: \.self) { t in
                         HStack(spacing: 5) {
                             RoundedRectangle(cornerRadius: 3).strokeBorder(Z.faint).frame(width: 8, height: 8)
                             Text(t).font(.z(size: 9)).foregroundStyle(Z.text2).lineLimit(1)

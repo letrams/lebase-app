@@ -6,7 +6,7 @@ import Testing
     typealias B = LebaseConfig.SourceBinding
 
     let slack = B(name: "claude.ai Slack", role: "chats", spheres: ["work"],
-                  routes: [.init(id: "r1", match: "#web-dev, #code-review-requests", sphere: "work"), .init(id: "r2", match: "особисті", sphere: nil)])
+                  routes: [.init(id: "r1", match: "#web-dev, #reviews", sphere: "work"), .init(id: "r2", match: "особисті", sphere: nil)])
 
     @Test func foreignConnectorOnlyDisabled() {
         let srv = McpServer(name: "claude.ai Slack", target: "https://mcp.slack.com", status: .connected)
@@ -68,8 +68,8 @@ import Testing
         let d = SourceDisconnect.plan(name: slack.name, title: "Slack ACME", binding: slack, hasSecret: false)
         let l = d.lines { $0 == "work" ? "Робота" : $0 }
         #expect(d.confirmTitle == "Відʼєднати Slack ACME?")
-        #expect(l.first == "Збір більше не читає #web-dev, #code-review-requests, особисті — нове звідти не прийде.")
-        #expect(l.last == "Прив’язки до сфер (Робота: #web-dev, #code-review-requests, решта) забуваю.")
+        #expect(l.first == "Збір більше не читає #web-dev, #reviews, особисті — нове звідти не прийде.")
+        #expect(l.last == "Прив’язки до сфер (Робота: #web-dev, #reviews, решта) забуваю.")
         let bare = SourceDisconnect.plan(name: "gmail", binding: nil, hasSecret: false)
         #expect(bare.lines { $0 }.first == "Збір більше не читає gmail — нове звідти не прийде.")
         #expect(bare.lines { $0 }.count == 3)

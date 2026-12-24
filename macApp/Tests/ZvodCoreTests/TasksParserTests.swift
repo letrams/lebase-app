@@ -84,7 +84,7 @@ import Foundation
 
     @Test func noFalsePositives() {
         #expect(d("Ігор у відпустці 22–24.10, з пн 27.10") == nil)
-        #expect(d("Відповісти Oleh K: заводити таску на чистку") == nil)
+        #expect(d("Відповісти Olena K: заводити задачу на звіт") == nil)
         #expect(d("версія від 23.10") == nil)
     }
 
